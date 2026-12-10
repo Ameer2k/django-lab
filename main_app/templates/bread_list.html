@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Bread List</h1>
+<ol>
+    {% for bread in breads %}
+        <li>Bread: {{ bread.bread }} Adoptive Year: {{ bread.adoptive_year }}</li>
+        <a href="/breads/{{ bread.id }}/">View Details</a>
+    {% endfor %}
+</ol>
+{% endblock content %}

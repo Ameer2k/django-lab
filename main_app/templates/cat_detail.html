@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ cat.cat_name }} {{ cat.cat_age }}</h1>
+{% if cat.cat_for_adoptive %}
+    <p><strong>This cat for adoptive!</strong></p>
+    {% else %}
+    <p>This cat is not for adoptive.</p>
+{% endif %}
+    <a href="/cats/{{cat.id}}/edit">Edit Cat</a>
+
+    <form action="/cats/{{cat.id}}/delete/" method="post">
+        {% csrf_token %}
+        <button>Delete Cat</button>
+    </form>
+{% endblock content %}

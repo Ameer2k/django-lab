@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ bread.bread }}</h1>
+<ul>
+    <li>Adoptive Year: {{ bread.adoptive_year }}</li>
+    <li>Cat Name: {{ bread.cat.cat_name }}</li>
+    <li>Cat Age: {{ bread.cat.cat_age }}</li>
+    <li>
+        {% if bread.cat.cat_for_adoptive %}
+            <p><strong>This cat for adoptive!</strong></p>
+        {% else %}
+            <p>This cat is not for adoptive.</p>
+        {% endif %}
+    </li>
+</ul>
+    <a href="/breads/{{ bread.id }}/edit/">Edit Bread</a>
+
+    <form action="/breads/{{ bread.id }}/delete/" method="post">
+        {% csrf_token %}
+        <button>Delete Bread</button>
+    </form> 
+{% endblock content %}

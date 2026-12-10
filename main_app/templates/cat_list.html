@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Cat List</h1>
+<ol>
+    {% for cat in cats %}
+        <li>Name: {{ cat.cat_name }} {{ cat.cat_age }}</li>
+        <a href="/cats/{{ cat.id }}/">View Details</a>
+    {% endfor %}
+</ol>
+{% endblock content %}
